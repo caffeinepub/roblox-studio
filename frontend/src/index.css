@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.25rem;
+
+    /* Roblox Studio Dark Theme - OKLCH */
+    --background: 0.18 0.005 250;
+    --foreground: 0.92 0.005 250;
+
+    --card: 0.22 0.005 250;
+    --card-foreground: 0.92 0.005 250;
+
+    --popover: 0.20 0.005 250;
+    --popover-foreground: 0.92 0.005 250;
+
+    --primary: 0.65 0.18 220;
+    --primary-foreground: 0.98 0 0;
+
+    --secondary: 0.28 0.005 250;
+    --secondary-foreground: 0.85 0.005 250;
+
+    --muted: 0.25 0.005 250;
+    --muted-foreground: 0.60 0.005 250;
+
+    --accent: 0.65 0.18 220;
+    --accent-foreground: 0.98 0 0;
+
+    --destructive: 0.60 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.30 0.005 250;
+    --input: 0.28 0.005 250;
+    --ring: 0.65 0.18 220;
+
+    --panel-bg: 0.20 0.005 250;
+    --panel-header: 0.16 0.005 250;
+    --panel-border: 0.28 0.005 250;
+    --toolbar-bg: 0.15 0.005 250;
+
+    --chart-1: 0.65 0.18 220;
+    --chart-2: 0.65 0.18 150;
+    --chart-3: 0.65 0.18 30;
+    --chart-4: 0.65 0.18 300;
+    --chart-5: 0.65 0.18 60;
+
+    --sidebar: 0.20 0.005 250;
+    --sidebar-foreground: 0.92 0.005 250;
+    --sidebar-primary: 0.65 0.18 220;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.28 0.005 250;
+    --sidebar-accent-foreground: 0.92 0.005 250;
+    --sidebar-border: 0.28 0.005 250;
+    --sidebar-ring: 0.65 0.18 220;
+  }
+
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  html, body, #root {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: oklch(var(--panel-bg));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: oklch(var(--border));
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: oklch(var(--muted-foreground));
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-3d-scene-editor-viewport-using-react-three-fiber-that-displays-a-grid-based-terrain-baseplate-supports-orbiting-the-camera-with-mouse-drag-zooming-with-scroll-wheel-and-panning-with-right-click-drag-mimicking-the-roblox-studio-viewport-experience",
+      "featureTitle": "Create a 3D scene editor viewport using React Three Fiber that displays a grid-based terrain/baseplate, supports orbiting the camera with mouse drag, zooming with scroll wheel, and panning with right-click drag — mimicking the Roblox Studio viewport experience.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Viewport.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-left-side-toolbox-parts-panel-listing-placeable-3d-primitive-shapes-block-sphere-cylinder-wedge-clicking-a-shape-and-then-clicking-in-the-viewport-should-place-that-shape-at-the-clicked-location-on-the-baseplate",
+      "featureTitle": "Implement a left-side toolbox/parts panel listing placeable 3D primitive shapes (Block, Sphere, Cylinder, Wedge). Clicking a shape and then clicking in the viewport should place that shape at the clicked location on the baseplate.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Toolbox.tsx",
+        "frontend/src/components/Viewport.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-selection-system-clicking-an-already-placed-object-in-the-viewport-selects-it-highlights-it-with-an-outline-or-bounding-box-a-properties-panel-on-the-right-shows-and-allows-editing-of-the-selected-object-s-name-color-hex-picker-size-x-y-z-numeric-inputs-and-position-x-y-z-numeric-inputs",
+      "featureTitle": "Implement a selection system: clicking an already-placed object in the viewport selects it (highlights it with an outline or bounding box). A Properties panel on the right shows and allows editing of the selected object's Name, Color (hex picker), Size (X/Y/Z numeric inputs), and Position (X/Y/Z numeric inputs).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/PropertiesPanel.tsx",
+        "frontend/src/components/SceneObject.tsx",
+        "frontend/src/components/Viewport.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-an-explorer-panel-top-right-or-side-panel-that-lists-all-objects-currently-in-the-scene-in-a-tree-structure-similar-to-roblox-studio-s-explorer-clicking-an-item-in-the-explorer-selects-the-corresponding-object-in-the-viewport",
+      "featureTitle": "Implement an Explorer panel (top-right or side panel) that lists all objects currently in the scene in a tree structure, similar to Roblox Studio's Explorer. Clicking an item in the Explorer selects the corresponding object in the viewport.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Explorer.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-top-toolbar-with-tool-buttons-select-cursor-move-arrow-gizmo-to-translate-selected-object-rotate-rotation-gizmo-scale-scale-gizmo-and-a-delete-button-the-active-tool-should-be-visually-highlighted",
+      "featureTitle": "Implement a top toolbar with tool buttons: Select (cursor), Move (arrow gizmo to translate selected object), Rotate (rotation gizmo), Scale (scale gizmo), and a Delete button. The active tool should be visually highlighted.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Toolbar.tsx",
+        "frontend/src/components/Viewport.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-persist-the-scene-state-all-placed-objects-with-their-properties-to-the-backend-canister-so-that-the-scene-is-restored-when-the-app-is-reloaded-provide-save-and-load-buttons-in-the-toolbar",
+      "featureTitle": "Persist the scene state (all placed objects with their properties) to the backend canister so that the scene is restored when the app is reloaded. Provide Save and Load buttons in the toolbar.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Toolbar.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-dark-themed-ui-design-inspired-by-roblox-studio-dark-charcoal-near-black-panels-bright-accent-color-for-selected-active-states-monospaced-or-clean-sans-serif-typography-for-property-labels-and-a-professional-game-editor-aesthetic-with-clearly-delineated-panel-borders",
+      "featureTitle": "Apply a dark-themed UI design inspired by Roblox Studio: dark charcoal/near-black panels, bright accent color for selected/active states, monospaced or clean sans-serif typography for property labels, and a professional game-editor aesthetic with clearly delineated panel borders.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

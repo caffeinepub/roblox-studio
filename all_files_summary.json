@@ -1,0 +1,22 @@
+{
+  "backend/main.mo": "Motoko actor defining a 3D scene editor backend with CRUD operations (add, update, remove, get) for SceneObjects (cube/sphere/cone/cylinder) stored in a persistent map, plus save/load/clear scene functions.",
+  "feature_evidence.json": "Feature evidence report mapping implemented editor features (viewport, toolbox, selection/properties, explorer) to their source files, components, test IDs, and confidence levels.",
+  "frontend-file-summaries.txt": "JSON dictionary providing one-line summaries of each frontend source file, serving as a quick reference for the project's frontend structure.",
+  "frontend/index.css": "Tailwind base CSS defining OKLCH-based design tokens for light and dark themes covering background, foreground, primary, sidebar, chart, and border colors.",
+  "frontend/index.html": "HTML entry point titled 'Blox Studio' that mounts the React app at #root and sets a custom favicon.",
+  "frontend/src/App.tsx": "Root React component managing global editor state (selected object, tool mode, placement type), wiring all panels together, handling keyboard shortcuts, and coordinating backend mutations with toast notifications.",
+  "frontend/src/components/Explorer.tsx": "Explorer panel component rendering a scrollable tree list of all scene objects with type icons and colors, supporting click-to-select and highlighting the currently selected object.",
+  "frontend/src/components/PropertiesPanel.tsx": "Properties panel component displaying and allowing real-time editing of a selected object's name, color (hex picker), and XYZ position/rotation/scale via numeric inputs.",
+  "frontend/src/components/SceneObject.tsx": "Renders a single 3D scene object (cube, sphere, cylinder, or cone) using React Three Fiber, applying color, transform, and a wireframe selection highlight when selected.",
+  "frontend/src/components/Toolbar.tsx": "Top toolbar component providing tool mode buttons (select, move, rotate, scale), a delete button, and save/load actions with loading state indicators.",
+  "frontend/src/components/Toolbox.tsx": "Side panel listing placeable part types (block, sphere, cylinder, cone) that the user can select to enter placement mode in the viewport.",
+  "frontend/src/components/Viewport.tsx": "Main 3D canvas component using React Three Fiber that handles object rendering, placement preview with snapping, selection, and transform gizmo controls.",
+  "frontend/src/hooks/useActor.ts": "Custom hook that creates and caches an ICP backend actor (authenticated or anonymous) based on the current Internet Identity, invalidating dependent queries when the actor changes.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Provides an Internet Identity authentication context and hook, managing AuthClient creation, login/logout flow, and persisting identity across page reloads.",
+  "frontend/src/hooks/useQueries.ts": "Defines React Query hooks for all backend scene operations: loading objects, adding, updating, removing objects, and saving/loading the full scene.",
+  "frontend/src/index.css": "Global CSS file that imports Inter and JetBrains Mono fonts, sets up Tailwind directives, and defines a Roblox Studio-inspired dark theme using OKLCH CSS custom properties for colors, scrollbar styling, and base layout rules.",
+  "frontend/src/main.tsx": "React app entry point that mounts the app with QueryClientProvider for React Query and InternetIdentityProvider for ICP authentication wrapping the root App component.",
+  "frontend/src/types/scene.ts": "Re-exports backend types (ObjectType, SceneObject, Position, Rotation, Scale, Color) and defines frontend-specific types ToolMode, PlacementType, and SceneState for the 3D scene editor.",
+  "frontend/tailwind.config.js": "Tailwind CSS configuration that extends the theme with custom OKLCH-based color tokens, Inter/JetBrains Mono fonts, border radius, box shadows, and accordion keyframe animations, with typography, container-queries, and animate plugins.",
+  "project_state.json": "Project state metadata file tracking the Roblox Studio-inspired game editor project, listing implemented features (3D viewport, toolbox, selection, explorer panel, toolbar, persistence, dark theme) with their requirement IDs and versions."
+}

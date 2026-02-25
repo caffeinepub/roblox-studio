@@ -1,0 +1,14 @@
+{
+  "frontend/src/index.css": "Global CSS with a dark Roblox Studio-inspired OKLCH color system, custom Inter/JetBrains Mono fonts, scrollbar styling, and full-height layout reset.",
+  "frontend/tailwind.config.js": "Extended Tailwind config with dark studio color palette tokens (panel, toolbar, chart), Inter/JetBrains Mono font families, and custom shadow/radius values.",
+  "frontend/src/types/scene.ts": "Shared TypeScript types re-exporting backend types plus ToolMode, PlacementType, and SceneState interfaces for the editor.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for all backend operations: getAllObjects, addObject, updateObject, removeObject, saveScene, and loadScene with proper cache invalidation.",
+  "frontend/src/components/SceneObject.tsx": "3D mesh component rendering cube/sphere/cylinder/cone geometries with color, transform props, selection wireframe overlay, and click handling.",
+  "frontend/src/components/Viewport.tsx": "Main 3D Canvas viewport using React Three Fiber with OrbitControls, Grid baseplate, placement preview, TransformControls gizmo, GizmoHelper, and raycasting for object selection/placement.",
+  "frontend/src/components/Toolbar.tsx": "Top toolbar with Select/Move/Rotate/Scale tool buttons, Delete action, Save/Load buttons with loading spinners, keyboard shortcut tooltips, and logo.",
+  "frontend/src/components/Toolbox.tsx": "Left panel listing Block/Sphere/Cylinder/Wedge part types with colored icons, active placement highlighting, and placement mode hint.",
+  "frontend/src/components/Explorer.tsx": "Right-panel scene tree listing all objects by name with type icons, click-to-select, object count, and ScrollArea for overflow.",
+  "frontend/src/components/PropertiesPanel.tsx": "Right-panel properties editor showing selected object's Name, Color (picker + hex input), Position/Rotation/Size (XYZ numeric inputs) with real-time backend updates.",
+  "frontend/src/App.tsx": "Root application component managing all editor state (selection, tool mode, placement), wiring all panels together, handling keyboard shortcuts, and coordinating backend mutations with toast notifications.",
+  "frontend/index.html": "HTML entry point with Blox Studio title and favicon pointing to the generated logo asset."
+}

@@ -1,0 +1,227 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Roblox Studio-inspired 3D Game Builder Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Create a 3D scene editor viewport using React Three Fiber with camera controls for orbiting, zooming, and panning",
+      "acceptanceCriteria": [
+        "A 3D viewport occupies the main area of the app",
+        "A flat grid baseplate is rendered in the scene",
+        "User can orbit camera by left-click dragging",
+        "User can zoom with mouse scroll wheel",
+        "User can pan with right-click drag"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Viewport.tsx",
+          "operation": "create",
+          "description": "Create the main 3D viewport component using React Three Fiber. Include a Canvas with camera setup, OrbitControls configured for left-click orbit, scroll zoom, and right-click pan. Render a grid baseplate using a Plane mesh with GridHelper for the grid lines. This is a 3D game editor viewport."
+        },
+        {
+          "path": "frontend/src/components/Baseplate.tsx",
+          "operation": "create",
+          "description": "Create a reusable Baseplate component that renders a flat grid plane at y=0 using Three.js PlaneGeometry. Apply a dark grid material and include visual grid lines to mimic Roblox Studio's workspace terrain."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the Viewport component into the main App layout. Position it as the central content area with appropriate flex sizing to occupy most of the screen space."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement a left-side toolbox panel for selecting and placing 3D primitive shapes in the viewport",
+      "acceptanceCriteria": [
+        "A toolbox panel on the left lists Block, Sphere, Cylinder, and Wedge part types",
+        "Selecting a part type activates placement mode",
+        "Clicking on the baseplate in the viewport places the selected shape at that position",
+        "Multiple parts can be placed sequentially"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Toolbox.tsx",
+          "operation": "create",
+          "description": "Create a Toolbox panel component listing placeable primitive shapes: Block (cube), Sphere, Cylinder, and Wedge (cone). Each item should be clickable to activate placement mode. Style with dark theme matching Roblox Studio aesthetics. Use shadcn/ui Button components for the part list."
+        },
+        {
+          "path": "frontend/src/hooks/usePlacementMode.ts",
+          "operation": "create",
+          "description": "Create a custom hook to manage placement mode state: selected part type, active placement flag, and handler to place objects in the scene at clicked positions. Integrates with the scene state and calls backend addObject method when placement occurs."
+        },
+        {
+          "path": "frontend/src/components/Viewport.tsx",
+          "operation": "modify",
+          "description": "Add raycasting logic to detect baseplate clicks during placement mode. When a part type is selected and user clicks the baseplate, calculate the 3D position and invoke the placement handler to add the object to the scene via backend. Render a preview mesh at cursor position during placement mode."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the Toolbox component into the left sidebar of the App layout. Pass placement mode handlers as props to coordinate between Toolbox and Viewport."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Implement object selection and a Properties panel for editing selected object attributes",
+      "acceptanceCriteria": [
+        "Clicking a placed object selects it and shows a visible selection indicator",
+        "The right Properties panel updates to show the selected object's properties",
+        "Editing Name, Color, Size, or Position fields updates the object in the scene in real time",
+        "Clicking empty space deselects the object"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/SceneObject.tsx",
+          "operation": "create",
+          "description": "Create a reusable SceneObject component that renders a 3D mesh based on objectType (cube, sphere, cylinder, cone). Apply color, position, scale, and rotation from props. Handle onClick to trigger selection. Render selection outline/bounding box when selected prop is true."
+        },
+        {
+          "path": "frontend/src/components/PropertiesPanel.tsx",
+          "operation": "create",
+          "description": "Create a Properties panel component displaying the selected object's Name, Color (hex picker using shadcn/ui Input), Size (X/Y/Z numeric inputs), and Position (X/Y/Z numeric inputs). On input change, call backend updateObject to persist changes and update local scene state immediately for real-time visual feedback."
+        },
+        {
+          "path": "frontend/src/hooks/useSelection.ts",
+          "operation": "create",
+          "description": "Create a custom hook to manage selected object ID state. Provide select, deselect, and getSelectedObject functions. Integrate with scene state to retrieve full object data for the selected ID."
+        },
+        {
+          "path": "frontend/src/components/Viewport.tsx",
+          "operation": "modify",
+          "description": "Add raycasting for object selection on click. When an object mesh is clicked, call the selection handler to mark it as selected. When empty space is clicked, deselect. Pass selection state to SceneObject components to render selection indicators."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the PropertiesPanel component into the right sidebar of the App layout. Pass selected object state and update handlers to enable property editing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Implement an Explorer panel listing all scene objects in a tree structure with click-to-select functionality",
+      "acceptanceCriteria": [
+        "An Explorer panel lists all placed objects by name",
+        "Clicking an entry in the Explorer selects that object in the viewport",
+        "When a new object is placed it immediately appears in the Explorer list",
+        "Deleting an object (Delete key or button) removes it from both the viewport and Explorer"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Explorer.tsx",
+          "operation": "create",
+          "description": "Create an Explorer panel component that lists all objects from the scene state in a tree/list structure. Each item displays the object's name and is clickable to select that object in the viewport. Use shadcn/ui components for list styling with dark theme. Auto-update when scene state changes (new objects added or removed)."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the Explorer component into the top-right or right sidebar of the App layout (above or alongside PropertiesPanel). Pass scene state and selection handlers to enable Explorer-to-viewport synchronization."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Implement a top toolbar with tool buttons for Select, Move, Rotate, Scale, and Delete operations",
+      "acceptanceCriteria": [
+        "A toolbar at the top shows Select, Move, Rotate, Scale, and Delete tool buttons",
+        "The currently active tool is highlighted",
+        "Move tool enables dragging selected object along X/Y/Z axes via on-screen gizmo arrows",
+        "Delete button or pressing the Delete key removes the currently selected object"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Toolbar.tsx",
+          "operation": "create",
+          "description": "Create a Toolbar component with tool buttons: Select, Move, Rotate, Scale, and Delete. Highlight the active tool using accent color styling. Use shadcn/ui Button components. On Delete click, call backend removeObject for the selected object and update scene state. Provide handlers to switch active tool mode."
+        },
+        {
+          "path": "frontend/src/hooks/useToolMode.ts",
+          "operation": "create",
+          "description": "Create a custom hook to manage active tool mode state (select, move, rotate, scale). Provide setToolMode function and expose current tool. Handle keyboard shortcuts (Delete key for delete action)."
+        },
+        {
+          "path": "frontend/src/components/TransformGizmo.tsx",
+          "operation": "create",
+          "description": "Create a TransformGizmo component using React Three Fiber and drei's TransformControls. Render gizmo arrows/handles for Move, Rotate, and Scale modes based on active tool. When gizmo is dragged, update object position/rotation/scale in real-time and call backend updateObject on drag end."
+        },
+        {
+          "path": "frontend/src/components/Viewport.tsx",
+          "operation": "modify",
+          "description": "Conditionally render the TransformGizmo over the selected object when Move, Rotate, or Scale tool is active. Attach gizmo to the selected object's mesh. Disable OrbitControls during gizmo drag to prevent camera interference."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the Toolbar component into the top section of the App layout spanning the full width. Pass tool mode state and handlers to coordinate toolbar and viewport interactions."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Persist scene state to backend and provide Save/Load functionality in the toolbar",
+      "acceptanceCriteria": [
+        "Backend exposes saveScene and loadScene endpoints that accept/return serialized scene data",
+        "Clicking Save persists the current scene to the canister",
+        "On app load, the scene is automatically loaded from the canister",
+        "A manual Load button is also available in the toolbar"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useSceneState.ts",
+          "operation": "create",
+          "description": "Create a custom hook to manage the global scene state containing all SceneObjects. Provide functions to add, update, remove objects, and sync with backend. Implement saveScene function that calls backend saveScene method with current state. Implement loadScene function that calls backend loadScene and replaces local state. Auto-load scene on mount using useEffect."
+        },
+        {
+          "path": "frontend/src/components/Toolbar.tsx",
+          "operation": "modify",
+          "description": "Add Save and Load buttons to the Toolbar. On Save click, call the saveScene function from useSceneState hook. On Load click, call loadScene to refresh the scene from backend. Provide visual feedback (e.g., loading spinner or success toast) during save/load operations using shadcn/ui components."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Initialize useSceneState hook at the App level and pass scene state and handlers down to child components (Viewport, Explorer, PropertiesPanel, Toolbar). Ensure scene is loaded automatically on app mount by invoking loadScene in useEffect."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Apply a dark-themed UI design inspired by Roblox Studio with charcoal panels, bright accents, and clean typography",
+      "acceptanceCriteria": [
+        "All UI panels use a dark background color scheme (charcoal/near-black)",
+        "Active tool and selected items use a distinct accent color",
+        "Typography is clean and legible against dark backgrounds",
+        "Panel borders clearly separate the viewport, Explorer, Toolbox, and Properties areas"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Update global CSS variables to define a dark color scheme: near-black/charcoal background, light text color, and a bright accent color (e.g., cyan or blue) for active/selected states. Set base typography to a clean sans-serif font with high contrast for readability. Apply dark theme to body and root elements."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme with custom dark color palette matching Roblox Studio: charcoal backgrounds, bright accent colors, and border colors for panel separation. Override default shadcn/ui theme variables for dark mode. Ensure all UI components inherit the dark theme."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create a Layout component that arranges Toolbar (top), Toolbox (left), Viewport (center), Explorer (right-top), and PropertiesPanel (right-bottom) with clear borders and dark panel backgrounds. Use CSS Grid or Flexbox for responsive layout. Apply border styles to visually separate panels."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap all UI components in the Layout component to enforce consistent dark theme structure and panel arrangement. Ensure Layout applies dark background and borders globally."
+        },
+        {
+          "path": "frontend/public/index.html",
+          "operation": "modify",
+          "description": "Add reference to the generated app logo icon frontend/public/assets/generated/blox-studio-logo.dim_128x128.png as the favicon and app icon in the HTML head. Set page title to 'Blox Studio'."
+        }
+      ]
+    }
+  ]
+}

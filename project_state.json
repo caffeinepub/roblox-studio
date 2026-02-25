@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Roblox Studio game project",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Dark game-editor style app logo icon with a colorful 3D cube and grid lines on a near-black background (blox-studio-logo.dim_128x128.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-3d-scene-editor-viewport-using-react-three-fiber-that-displays-a-grid-based-terrain-baseplate-supports-orbiting-the-camera-with-mouse-drag-zooming-with-scroll-wheel-and-panning-with-right-click-drag-mimicking-the-roblox-studio-viewport-experience",
+      "title": "Create a 3D scene editor viewport using React Three Fiber that displays a grid-based terrain/baseplate, supports orbiting the camera with mouse drag, zooming with scroll wheel, and panning with right-click drag — mimicking the Roblox Studio viewport experience.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-left-side-toolbox-parts-panel-listing-placeable-3d-primitive-shapes-block-sphere-cylinder-wedge-clicking-a-shape-and-then-clicking-in-the-viewport-should-place-that-shape-at-the-clicked-location-on-the-baseplate",
+      "title": "Implement a left-side toolbox/parts panel listing placeable 3D primitive shapes (Block, Sphere, Cylinder, Wedge). Clicking a shape and then clicking in the viewport should place that shape at the clicked location on the baseplate.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-selection-system-clicking-an-already-placed-object-in-the-viewport-selects-it-highlights-it-with-an-outline-or-bounding-box-a-properties-panel-on-the-right-shows-and-allows-editing-of-the-selected-object-s-name-color-hex-picker-size-x-y-z-numeric-inputs-and-position-x-y-z-numeric-inputs",
+      "title": "Implement a selection system: clicking an already-placed object in the viewport selects it (highlights it with an outline or bounding box). A Properties panel on the right shows and allows editing of the selected object's Name, Color (hex picker), Size (X/Y/Z numeric inputs), and Position (X/Y/Z numeric inputs).",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-an-explorer-panel-top-right-or-side-panel-that-lists-all-objects-currently-in-the-scene-in-a-tree-structure-similar-to-roblox-studio-s-explorer-clicking-an-item-in-the-explorer-selects-the-corresponding-object-in-the-viewport",
+      "title": "Implement an Explorer panel (top-right or side panel) that lists all objects currently in the scene in a tree structure, similar to Roblox Studio's Explorer. Clicking an item in the Explorer selects the corresponding object in the viewport.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-top-toolbar-with-tool-buttons-select-cursor-move-arrow-gizmo-to-translate-selected-object-rotate-rotation-gizmo-scale-scale-gizmo-and-a-delete-button-the-active-tool-should-be-visually-highlighted",
+      "title": "Implement a top toolbar with tool buttons: Select (cursor), Move (arrow gizmo to translate selected object), Rotate (rotation gizmo), Scale (scale gizmo), and a Delete button. The active tool should be visually highlighted.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-persist-the-scene-state-all-placed-objects-with-their-properties-to-the-backend-canister-so-that-the-scene-is-restored-when-the-app-is-reloaded-provide-save-and-load-buttons-in-the-toolbar",
+      "title": "Persist the scene state (all placed objects with their properties) to the backend canister so that the scene is restored when the app is reloaded. Provide Save and Load buttons in the toolbar.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-dark-themed-ui-design-inspired-by-roblox-studio-dark-charcoal-near-black-panels-bright-accent-color-for-selected-active-states-monospaced-or-clean-sans-serif-typography-for-property-labels-and-a-professional-game-editor-aesthetic-with-clearly-delineated-panel-borders",
+      "title": "Apply a dark-themed UI design inspired by Roblox Studio: dark charcoal/near-black panels, bright accent color for selected/active states, monospaced or clean sans-serif typography for property labels, and a professional game-editor aesthetic with clearly delineated panel borders.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [],
+  "gameProjectType": "3d",
+  "projectName": "Roblox Studio",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

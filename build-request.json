@@ -1,0 +1,160 @@
+{
+  "kind": "build_request",
+  "title": "Roblox Studio-inspired 3D Game Builder",
+  "projectName": "Blox Studio",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a 3D scene editor viewport using React Three Fiber that displays a grid-based terrain/baseplate, supports orbiting the camera with mouse drag, zooming with scroll wheel, and panning with right-click drag — mimicking the Roblox Studio viewport experience.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Roblox studio"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A 3D viewport occupies the main area of the app",
+        "A flat grid baseplate is rendered in the scene",
+        "User can orbit camera by left-click dragging",
+        "User can zoom with mouse scroll wheel",
+        "User can pan with right-click drag"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement a left-side toolbox/parts panel listing placeable 3D primitive shapes (Block, Sphere, Cylinder, Wedge). Clicking a shape and then clicking in the viewport should place that shape at the clicked location on the baseplate.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Roblox studio"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A toolbox panel on the left lists Block, Sphere, Cylinder, and Wedge part types",
+        "Selecting a part type activates placement mode",
+        "Clicking on the baseplate in the viewport places the selected shape at that position",
+        "Multiple parts can be placed sequentially"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement a selection system: clicking an already-placed object in the viewport selects it (highlights it with an outline or bounding box). A Properties panel on the right shows and allows editing of the selected object's Name, Color (hex picker), Size (X/Y/Z numeric inputs), and Position (X/Y/Z numeric inputs).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Roblox studio"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Clicking a placed object selects it and shows a visible selection indicator",
+        "The right Properties panel updates to show the selected object's properties",
+        "Editing Name, Color, Size, or Position fields updates the object in the scene in real time",
+        "Clicking empty space deselects the object"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Implement an Explorer panel (top-right or side panel) that lists all objects currently in the scene in a tree structure, similar to Roblox Studio's Explorer. Clicking an item in the Explorer selects the corresponding object in the viewport.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Roblox studio"
+        ]
+      },
+      "acceptanceCriteria": [
+        "An Explorer panel lists all placed objects by name",
+        "Clicking an entry in the Explorer selects that object in the viewport",
+        "When a new object is placed it immediately appears in the Explorer list",
+        "Deleting an object (Delete key or button) removes it from both the viewport and Explorer"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Implement a top toolbar with tool buttons: Select (cursor), Move (arrow gizmo to translate selected object), Rotate (rotation gizmo), Scale (scale gizmo), and a Delete button. The active tool should be visually highlighted.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Roblox studio"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A toolbar at the top shows Select, Move, Rotate, Scale, and Delete tool buttons",
+        "The currently active tool is highlighted",
+        "Move tool enables dragging selected object along X/Y/Z axes via on-screen gizmo arrows",
+        "Delete button or pressing the Delete key removes the currently selected object"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Persist the scene state (all placed objects with their properties) to the backend canister so that the scene is restored when the app is reloaded. Provide Save and Load buttons in the toolbar.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Roblox studio"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend exposes saveScene and loadScene endpoints that accept/return serialized scene data",
+        "Clicking Save persists the current scene to the canister",
+        "On app load, the scene is automatically loaded from the canister",
+        "A manual Load button is also available in the toolbar"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Apply a dark-themed UI design inspired by Roblox Studio: dark charcoal/near-black panels, bright accent color for selected/active states, monospaced or clean sans-serif typography for property labels, and a professional game-editor aesthetic with clearly delineated panel borders.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Roblox studio"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All UI panels use a dark background color scheme (charcoal/near-black)",
+        "Active tool and selected items use a distinct accent color",
+        "Typography is clean and legible against dark backgrounds",
+        "Panel borders clearly separate the viewport, Explorer, Toolbox, and Properties areas"
+      ]
+    }
+  ],
+  "constraints": [
+    "All 3D rendering must use React Three Fiber / Three.js on the frontend; no server-side rendering of geometry",
+    "All backend logic must remain in a single Motoko actor",
+    "Do not use external game engine dependencies beyond React Three Fiber and Three.js"
+  ],
+  "nonGoals": [
+    "Multiplayer or real-time collaboration",
+    "Scripting or Lua execution environment",
+    "Exporting to Roblox platform or .rbxl file format",
+    "Physics simulation or gameplay execution",
+    "User authentication or per-user scene storage"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Dark game-editor style app logo icon with a colorful 3D cube and grid lines on a near-black background (blox-studio-logo.dim_128x128.png)"
+    ],
+    "edits": []
+  }
+}
